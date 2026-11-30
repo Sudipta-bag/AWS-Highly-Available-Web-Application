@@ -156,15 +156,12 @@ GROUP BY source_instance;
 
 ## Security and limitations
 
-The database sits in a private subnet and accepts application traffic from the web tier. The two-zone setup provides redundancy for serving the form. Saving a submission still depends on one database instance. The report documents HTTP testing and identifies HTTPS termination and database replication as possible extensions.
+The application tier has redundancy across two Availability Zones, but the single MySQL server remains a single point of failure. A deliberate server-outage test is not documented. HTTPS termination, Auto Scaling, managed database replication and stronger secret management are recommended future improvements. Restrict application HTTP access to the ALB after direct testing and avoid storing private keys or passwords in GitHub. Review screenshots for infrastructure identifiers before publishing.
 
-## Contributors
-
-Sudipta Bag · Souvik Mondal · Sikhar Maity · Krishnendu Halder · Susmita Khatun
+The report documented HTTP access at sudosu.shop; current availability has not been verified. Application source archives were not supplied with the report and are not included in this documentation package.
 
 **Institution** — DataSpace Academy  
-**Project guide** — Mr. Rupam Gachchhit
 
 ## Conclusion
 
-During testing, both web servers served the form through the same domain and stored submissions in the shared database. The source-instance counts confirmed that the full submission path worked from each Availability Zone.
+The project demonstrates AWS networking, Linux administration, LAMP deployment, private database connectivity, load balancing and DNS configuration through a working multi-server application deployment.
