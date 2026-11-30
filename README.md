@@ -4,7 +4,7 @@
 
 ## Project overview
 
-EchoForm is a contact form built during a DataSpace Academy group project. Two EC2 instances serve the same form from separate Availability Zones in Mumbai (`ap-south-1`). Both write to one private MySQL database. Each submission records which instance handled it, so the team could check both application servers with a single SQL query.
+EchoForm is a cloud-based contact form deployed during a DataSpace Academy group project. Two EC2 application servers in separate Availability Zones share a private MySQL database. An Application Load Balancer (ALB) distributes HTTP traffic, while Amazon Route 53 provides custom-domain DNS resolution.
 
 ## Architecture
 
