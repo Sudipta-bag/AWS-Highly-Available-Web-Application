@@ -83,6 +83,7 @@ CREATE TABLE contact_submissions (
   created_at DATETIME NOT NULL
 );
 ```
+Replace the example addresses and password placeholders with deployment-specific values.
 
 The project used a separate database account for each application server, restricted to the server’s private IP address. Verify that MySQL listens on port 3306.
 
