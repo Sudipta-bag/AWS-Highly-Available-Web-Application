@@ -147,12 +147,10 @@ Create a public hosted zone for the registered domain `techyy.online`. Create an
 ![Contact form](images/contact-form.png)
 ![Custom domain verification](images/domain-verification.png)
 
-The following query counted five submissions from one application server and four from the other.
+Database verification command:
 
 ```sql
-SELECT source_instance, COUNT(*) AS submissions
-FROM appdb.contact_submissions
-GROUP BY source_instance;
+SELECT * FROM contact_submissions;
 ```
 
 ## Security and limitations
